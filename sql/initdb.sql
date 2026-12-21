@@ -124,3 +124,25 @@ insert into vendor_bike_component
 values ("Paulsen Bike Componente", "Lastenrad Component Kit", 145);
 insert into vendor_bike_component
 values ("Paulsen Bike Componente", "Mountainbike Component Kit", 130);
+
+-- IoT events, the source for the OCEL 2.0 conversion
+create schema bpa_lab_ocel;
+
+create table bpa_lab_ocel.iot_anomaly
+(
+    anomaly_id           char(36)    not null primary key, -- UUID, one per anomaly
+    sensor_id            varchar(64) not null default 'bme680',
+    metric               varchar(30) not null default 'temperature',
+    severity             varchar(10) not null default 'critical'
+);
+
+create table bpa_lab_ocel.iot_event
+(
+    event_id    char(36)     not null primary key, -- UUID, one per event
+    event_type  varchar(40)  not null,
+    occurred_at timestamp(3) not null,             -- UTC
+    anomaly_id  char(36)     not null,
+    value       double       null,
+    unique (anomaly_id, event_type),
+    foreign key (anomaly_id) references bpa_lab_ocel.iot_anomaly (anomaly_id)
+);
