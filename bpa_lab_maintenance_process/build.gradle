@@ -1,0 +1,28 @@
+plugins {
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'java'
+}
+
+group = 'de.thkoeln.inf.bpalab.demofactory'
+
+java.sourceCompatibility = '21'
+
+bootRun {
+    environment SPRING_PROFILES_ACTIVE: environment.SPRING_PROFILES_ACTIVE ?: 'local'
+    environment JAVA_TOOL_OPTIONS: '-Dlogging.level.io.camunda.zeebe.client.impl.ZeebeCallCredentials=ERROR'
+}
+
+repositories {
+    mavenCentral()
+}
+
+// No database and no shared domain (bpa_lab_process_common): this service only owns the maintenance process.
+dependencies {
+    implementation('org.springframework.boot:spring-boot-starter')
+    implementation("io.camunda:camunda-spring-boot-starter:8.9.12")
+}
+
+tasks.withType(JavaCompile) {
+    options.compilerArgs = ["-parameters"]
+}
