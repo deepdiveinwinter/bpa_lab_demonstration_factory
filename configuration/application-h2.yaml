@@ -1,5 +1,8 @@
 management.endpoints.configprops.show-values: always
 camunda:
+  process-instance-creation:
+    # One open process per business id. Used by the IoT checker: one maintenance per anomaly.
+    business-id-uniqueness-enabled: true
   backup:
     webapps:
       enabled: false

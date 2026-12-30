@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-/** Reads temperature readings from MongoDB and stores state changes as IoT events in MySQL. */
+/** Reads temperature readings from MongoDB and stores state changes as IoT events in MySQL and starts maintenance. */
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableScheduling

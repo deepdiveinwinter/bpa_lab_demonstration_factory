@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Timestamp;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -46,6 +47,24 @@ public class EventStore {
     @Transactional
     public void saveBackToNormal(String anomalyId, Reading reading) {
         insertEvent(anomalyId, BACK_TO_NORMAL, reading);
+    }
+
+    /** Cases without a started maintenance process, oldest first. */
+    public List<PendingCase> findPendingCases() {
+        return jdbc.sql("""
+                        select a.anomaly_id, a.sensor_id, e.value, e.occurred_at
+                        from iot_anomaly a join iot_event e on e.anomaly_id = a.anomaly_id
+                        where a.trigger_status = ? and e.event_type = ?
+                        order by e.occurred_at""")
+                .params(TriggerStatus.PENDING.name(), ABNORMAL)
+                .query((row, index) -> new PendingCase(row.getString("anomaly_id"), row.getString("sensor_id"),
+                        new Reading(row.getDouble("value"), row.getTimestamp("occurred_at").toInstant())))
+                .list();
+    }
+
+    public void saveStarted(String anomalyId) {
+        jdbc.sql("update iot_anomaly set trigger_status = ? where anomaly_id = ?")
+                .params(TriggerStatus.STARTED.name(), anomalyId).update();
     }
 
     private void insertEvent(String anomalyId, String type, Reading reading) {

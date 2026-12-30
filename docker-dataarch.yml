@@ -31,6 +31,8 @@ services:
   bpalabiotchecker:
     image: bpa_lab_demonstration_factory/iot_checker
     environment:
+      ZEEBE_REST_ADRESS: http://orchestration:8080
+      ZEEBE_GRPC_ADRESS: http://orchestration:26500
       MONGODB_URI: mongodb://mongodb:27017
       JDBC_DATABASE_URL: jdbc:mysql://mysql-secondary:3306/bpa_lab_ocel?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
     build:
@@ -42,6 +44,7 @@ services:
       mysql-secondary:
         condition: service_healthy
     networks:
+      - camunda
       - secondary-storage
 
   mongodb:
