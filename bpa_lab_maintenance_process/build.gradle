@@ -17,10 +17,11 @@ repositories {
     mavenCentral()
 }
 
-// No database and no shared domain (bpa_lab_process_common): this service only owns the maintenance process.
+// No shared domain (bpa_lab_process_common): this service only writes maintenance events to bpa_lab_ocel.
 dependencies {
-    implementation('org.springframework.boot:spring-boot-starter')
+    implementation('org.springframework.boot:spring-boot-starter-jdbc')
     implementation("io.camunda:camunda-spring-boot-starter:8.9.12")
+    runtimeOnly('com.mysql:mysql-connector-j')
 }
 
 tasks.withType(JavaCompile) {

@@ -140,7 +140,7 @@ create table bpa_lab_ocel.iot_anomaly
 create table bpa_lab_ocel.iot_event
 (
     event_id    char(36)     not null primary key, -- UUID, one per event
-    event_type  varchar(40)  not null,
+    event_type  varchar(40)  not null,             -- AbnormalIoTDataDetected, IoTDataBackToNormal, MaintenanceCompleted
     occurred_at timestamp(3) not null,             -- UTC
     anomaly_id  char(36)     not null,
     value       double       null,

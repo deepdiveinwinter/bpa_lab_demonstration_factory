@@ -11,13 +11,24 @@
         <zeebe:assignmentDefinition assignee="demo" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_ToMaintenance</bpmn:incoming>
-      <bpmn:outgoing>Flow_ToEnd</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToRecord</bpmn:outgoing>
     </bpmn:userTask>
+    <bpmn:serviceTask id="ServiceTask_RecordMaintenanceCompleted" name="Record maintenance completion">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="recordMaintenanceCompleted" retries="30" />
+        <zeebe:ioMapping>
+          <zeebe:input source="=now()" target="completedAt" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToRecord</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
     <bpmn:endEvent id="EndMaintenanceCompleted" name="Maintenance completed">
       <bpmn:incoming>Flow_ToEnd</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_ToMaintenance" sourceRef="StartAbnormalTemperature" targetRef="HumPerformMaintenance" />
-    <bpmn:sequenceFlow id="Flow_ToEnd" sourceRef="HumPerformMaintenance" targetRef="EndMaintenanceCompleted" />
+    <bpmn:sequenceFlow id="Flow_ToRecord" sourceRef="HumPerformMaintenance" targetRef="ServiceTask_RecordMaintenanceCompleted" />
+    <bpmn:sequenceFlow id="Flow_ToEnd" sourceRef="ServiceTask_RecordMaintenanceCompleted" targetRef="EndMaintenanceCompleted" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_Maintenance">
     <bpmndi:BPMNPlane id="BPMNPlane_Maintenance" bpmnElement="BPALabBikeFactoryMaintenance">
@@ -30,19 +41,26 @@
       <bpmndi:BPMNShape id="HumPerformMaintenance_di" bpmnElement="HumPerformMaintenance">
         <dc:Bounds x="240" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_RecordMaintenanceCompleted_di" bpmnElement="ServiceTask_RecordMaintenanceCompleted">
+        <dc:Bounds x="392" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="EndMaintenanceCompleted_di" bpmnElement="EndMaintenanceCompleted">
-        <dc:Bounds x="392" y="102" width="36" height="36" />
+        <dc:Bounds x="544" y="102" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="372" y="145" width="76" height="27" />
+          <dc:Bounds x="524" y="145" width="76" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_ToMaintenance_di" bpmnElement="Flow_ToMaintenance">
         <di:waypoint x="188" y="120" />
         <di:waypoint x="240" y="120" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_ToEnd_di" bpmnElement="Flow_ToEnd">
+      <bpmndi:BPMNEdge id="Flow_ToRecord_di" bpmnElement="Flow_ToRecord">
         <di:waypoint x="340" y="120" />
         <di:waypoint x="392" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ToEnd_di" bpmnElement="Flow_ToEnd">
+        <di:waypoint x="492" y="120" />
+        <di:waypoint x="544" y="120" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

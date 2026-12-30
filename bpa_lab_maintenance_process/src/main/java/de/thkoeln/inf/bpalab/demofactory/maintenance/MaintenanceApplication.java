@@ -8,7 +8,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * Owns the maintenance process: deploys its BPMN and form at startup.
+ * Owns the maintenance process: deploys its BPMN and form at startup and records its completion.
  * Process instances are started by the separate IoT data checker service, not here.
  */
 @SpringBootApplication

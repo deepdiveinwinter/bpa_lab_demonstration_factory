@@ -6,5 +6,10 @@ camunda:
 
 spring:
   main:
-    # No web server and no job workers yet: keep the app running after the deployment at startup.
+    # No web server, and the job worker runs in the background: keep the app running.
     keep-alive: true
+  datasource:
+    # occurred_at is stored in UTC, whatever the time zone of the JVM
+    url: ${JDBC_DATABASE_URL:jdbc:mysql://localhost:3070/bpa_lab_ocel?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${JDBC_DATABASE_USERNAME:root}
+    password: ${JDBC_DATABASE_PASSWORD:rootcamunda}
