@@ -106,15 +106,19 @@ services:
       JAVA_TOOL_OPTIONS: -Dlogging.level.io.camunda.zeebe.client.impl.ZeebeCallCredentials=ERROR
       ZEEBE_GRPC_ADRESS: http://orchestration:26500
       ZEEBE_REST_ADRESS: http://orchestration:8080
+      JDBC_DATABASE_URL: jdbc:mysql://mysql-secondary:3306/bpa_lab_ocel?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
     build:
       dockerfile: bpa_lab_maintenance.dockerfile
       no_cache: true
     depends_on:
+      mysql-secondary:
+        condition: service_healthy
       orchestration:
         # Wait for orchestration service to be healthy, otherwise we get a lot of noisy logs from connection errors
         condition: service_healthy
     networks:
       - camunda
+      - secondary-storage
 
   # ---------------- BPALab container -----------------
   #  Manufacturing
