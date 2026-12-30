@@ -1,3 +1,9 @@
+camunda:
+  client:
+    mode: self-managed
+    rest-address: ${ZEEBE_REST_ADRESS:http://localhost:8080}
+    grpc-address: ${ZEEBE_GRPC_ADRESS:http://localhost:26500}
+
 spring:
   main:
     banner-mode: off

@@ -1,6 +1,6 @@
 # IoT data checker
 
-Reads the BME680 temperature from MongoDB (`mqttEventRaw`) and stores state changes in MySQL (`bpa_lab_ocel`).
+Reads the BME680 temperature from MongoDB (`mqttEventRaw`) and stores state changes in MySQL (`bpa_lab_ocel`). For each new case it starts the maintenance process in Camunda.
 
 ## Limits
 
@@ -19,6 +19,17 @@ Assumptions:
 - The BME680 measures the air near the sensor. The controller itself can be warmer.
 
 All values are in `src/main/resources/application.yml`.
+
+## Starting maintenance
+
+Every case gets its own maintenance process, even if maintenance for an earlier case is still open. `IoTDataBackToNormal` does not start or cancel maintenance.
+
+The `anomaly_id` is the business id of the process, so Camunda rejects a second open process for the same case. This needs `business-id-uniqueness-enabled: true` in `configuration/application-h2.yaml`.
+
+`trigger_status` in `iot_anomaly`:
+
+- `PENDING`: not started yet. If the start fails, the checker tries again every 5 seconds.
+- `STARTED`: process started.
 
 ## Run
 
