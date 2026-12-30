@@ -19,7 +19,7 @@
       "id": "Field_Spacer"
     },
     {
-      "text": "### Abnormal IoT event\n- Sensor: {{sensorId}}\n- Value: {{value}} °C\n- Threshold: {{threshold}} °C\n- Occurred at: {{occurredAt}}",
+      "text": "### Abnormal IoT event\n- Sensor: {{sensorId}}\n- Value: {{value}} °C\n- Occurred at: {{occurredAt}}",
       "type": "text",
       "layout": {
         "row": "Row_Event",
@@ -164,6 +164,29 @@
         "columns": null
       },
       "id": "Field_Separator2"
+    },
+    {
+      "values": [
+        {
+          "label": "Normal operation confirmed",
+          "value": "normal_confirmed"
+        },
+        {
+          "label": "Issue found",
+          "value": "issue_found"
+        }
+      ],
+      "label": "Inspection result",
+      "type": "radio",
+      "layout": {
+        "row": "Row_InspectionResult",
+        "columns": null
+      },
+      "id": "Field_InspectionResult",
+      "key": "inspectionResult",
+      "validate": {
+        "required": true
+      }
     },
     {
       "label": "Note (optional)",

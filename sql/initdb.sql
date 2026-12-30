@@ -133,7 +133,8 @@ create table bpa_lab_ocel.iot_anomaly
     anomaly_id           char(36)    not null primary key, -- UUID, one per anomaly
     sensor_id            varchar(64) not null default 'bme680',
     metric               varchar(30) not null default 'temperature',
-    severity             varchar(10) not null default 'critical'
+    severity             varchar(10) not null default 'critical',
+    trigger_status       varchar(10) not null default 'PENDING' -- PENDING, STARTED, SKIPPED
 );
 
 create table bpa_lab_ocel.iot_event
