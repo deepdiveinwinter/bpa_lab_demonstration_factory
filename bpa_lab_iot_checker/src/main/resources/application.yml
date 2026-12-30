@@ -1,0 +1,31 @@
+spring:
+  main:
+    banner-mode: off
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017}
+    database: ft-factory-sensor-data
+  datasource:
+    # occurred_at is stored in UTC, whatever the time zone of the JVM
+    url: ${JDBC_DATABASE_URL:jdbc:mysql://localhost:3070/bpa_lab_ocel?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${JDBC_DATABASE_USERNAME:root}
+    password: ${JDBC_DATABASE_PASSWORD:rootcamunda}
+
+iot-checker:
+  topic: bpalab/ftfactory/i/bme680
+  sensor-id: bme680
+  poll-interval: 5s
+  # Fake Factory sends "ts" without a time zone. UTC fits the containers.
+  # Set Europe/Berlin if Fake Factory runs directly on a German machine.
+  source-zone: ${IOT_SOURCE_ZONE:UTC}
+
+  # Equipment limit: decides whether the temperature is abnormal.
+  # TXT 4.0 controller: maximum operating temperature 40 °C.
+  abnormal-from: 40.0
+  # Back to normal: this many readings in a row at or below this value.
+  normal-up-to: 35.0
+  normal-readings: 3
+
+  # Sensor limit: decides whether a reading is usable at all.
+  # BME680 operation range: -40 to 85 °C. Readings outside are ignored.
+  sensor-min: -40.0
+  sensor-max: 85.0

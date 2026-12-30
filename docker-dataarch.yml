@@ -28,6 +28,22 @@ services:
     networks:
       - secondary-storage
 
+  bpalabiotchecker:
+    image: bpa_lab_demonstration_factory/iot_checker
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      JDBC_DATABASE_URL: jdbc:mysql://mysql-secondary:3306/bpa_lab_ocel?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+    build:
+      dockerfile: bpa_lab_iot_checker.dockerfile
+      no_cache: true
+    depends_on:
+      mongodb:
+        condition: service_started
+      mysql-secondary:
+        condition: service_healthy
+    networks:
+      - secondary-storage
+
   mongodb:
     image: mongo
     container_name: mongodb
